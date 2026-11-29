@@ -1,0 +1,13 @@
+{
+  "name": "hospi-housing",
+  "displayName": "Hospi Housing",
+  "version": "1.0.0",
+  "description": "Find a room with a host in the Netherlands, or rent one out. Searches Hospi Housing's live rooms, estimates what a room lets for, shows tenant demand per city and answers questions from Hospi's help centre, through Hospi Housing's own connector.",
+  "author": {
+    "name": "Hospi Housing",
+    "url": "https://hospihousing.com"
+  },
+  "homepage": "https://hospihousing.com",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://hospihousing.com/gb/privacy"
+}

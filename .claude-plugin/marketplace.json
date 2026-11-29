@@ -1,0 +1,15 @@
+{
+  "name": "hospi-housing",
+  "description": "Hospi Housing's plugin for Claude: rooms with a host in the Netherlands, and help for people renting one out.",
+  "owner": {
+    "name": "Hospi Housing",
+    "url": "https://hospihousing.com"
+  },
+  "plugins": [
+    {
+      "name": "hospi-housing",
+      "source": "./hospi-housing",
+      "description": "Find a room with a host in the Netherlands, or rent one out, with Hospi Housing's live rooms, rents, tenant demand and help centre."
+    }
+  ]
+}

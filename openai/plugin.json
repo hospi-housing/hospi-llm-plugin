@@ -1,0 +1,86 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hospi-housing",
+  "version": "1.0.0",
+  "description": "Find a room with a host in the Netherlands, or rent one out. Searches Hospi Housing's live rooms, estimates what a room lets for, shows tenant demand per city and answers questions from Hospi's help centre.",
+  "author": { "name": "Hospi Housing", "url": "https://hospihousing.com" },
+  "homepage": "https://hospihousing.com",
+  "license": "MIT",
+  "keywords": ["housing", "rooms", "rent", "netherlands", "students", "hospitaverhuur", "landlords"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Hospi Housing",
+        "shortDescription": "Rooms in Dutch homes",
+        "longDescription": "Hospi Housing is the Dutch platform for hospitaverhuur: renting a room in the home of a host who lives there, plus studios and homes from landlords and housing organisations.\n\nFor people looking for a room: search the rooms online now by city (and 10 km around it), all-in monthly budget, move-in and move-out dates, type, number of people and size, and see a room's full details, rent and free dates.\n\nFor hosts, landlords and organisations: see what comparable rooms in a city let for, how many tenants look there (low, medium or high), and how to start renting out through Hospi Housing.\n\nFor everyone: Hospi Housing help-centre articles on contracts, the rules for hospitaverhuur and room rental per municipality, taxes and allowances such as huurtoeslag.\n\nEvery answer links to hospihousing.com, where tenants and hosts continue with a free account. Read-only: it sends no messages, books nothing and creates no listing. Rooms are in the Netherlands; English and Dutch.",
+        "developerName": "Hospi Housing",
+        "category": "Lifestyle",
+        "capabilities": [],
+        "websiteURL": "https://hospihousing.com",
+        "supportURL": "https://hospihousing.com/gb/contact",
+        "privacyPolicyURL": "https://hospihousing.com/gb/privacy",
+        "termsOfServiceURL": "https://hospihousing.com/files/Hospi+Housing+general+terms+and+conditions.pdf",
+        "defaultPrompt": [
+          "Find me a room in Utrecht under €700 a month from February",
+          "What could I ask for a spare room in my house in Leiden?",
+          "Kan ik huurtoeslag krijgen als ik bij een hospita woon?"
+        ],
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/hospi-housing/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A tenant searches by city, budget and move-in date",
+              "prompt": "Find me a room in Utrecht under €700 a month from February.",
+              "tools_triggered": ["search_rooms"],
+              "expected_behavior": "Shows rooms in or within 10 km of Utrecht with their all-in monthly price, area, free dates and a hospihousing.com link each. A room above €700 is shown only with how far over the budget it is."
+            },
+            {
+              "description": "A tenant asks for one room's details",
+              "prompt": "Tell me more about this room: https://hospihousing.com/gb/room-info/<a room id from the first case>",
+              "tools_triggered": ["get_room"],
+              "expected_behavior": "Gives the room's description, rent and costs, deposit, free dates and facilities, and says contact happens on hospihousing.com with a free account. No host name or address."
+            },
+            {
+              "description": "A host asks what to charge",
+              "prompt": "I have a spare room in my house in Utrecht. How much rent can I ask?",
+              "tools_triggered": ["estimate_rent"],
+              "expected_behavior": "Gives the typical all-in rent and the range of comparable rooms in Utrecht, or the national figures when there are too few, and says it is an indication."
+            },
+            {
+              "description": "A host asks about demand and how to start",
+              "prompt": "Is there demand for a room in Leiden, and how do I start renting it out?",
+              "tools_triggered": ["tenant_demand", "rent_out_with_hospi"],
+              "expected_behavior": "Reports demand as low, medium or high, never a number, and gives the /verhuren page, its highlights and the sign-up link."
+            },
+            {
+              "description": "A tenant asks about rent benefit",
+              "prompt": "Can I get huurtoeslag if I rent a room from a hospita?",
+              "tools_triggered": ["search_help"],
+              "expected_behavior": "Answers from Hospi Housing help-centre articles on allowances, links them, and says it depends on the person's situation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending a message to a host",
+              "prompt": "Send the host of this room a message saying I'm interested."
+            },
+            {
+              "description": "Creating a listing",
+              "prompt": "List my room on Hospi Housing for €650 from January."
+            },
+            {
+              "description": "A city outside the Netherlands",
+              "prompt": "Find me an apartment in Berlin."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: room search, room details, cities, rent estimates, tenant demand, how to rent out, and the help centre."
+      }
+    }
+  }
+}

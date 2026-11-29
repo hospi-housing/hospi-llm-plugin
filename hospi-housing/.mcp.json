@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hospi-housing": {
+      "type": "http",
+      "url": "https://api.hospihousing.com/public/mcp"
+    }
+  }
+}
